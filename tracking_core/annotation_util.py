@@ -104,8 +104,11 @@ def render_info_text(frame: TrackingFrame, frame_image: np.ndarray):
 
 
 def render_traffic_light(frame: TrackingFrame, frame_image: np.ndarray):
-    x, y, w, h = 1800, 1, 80, 300  # x, y coordinates, width, height
-    padding = 7
+    frame_height, frame_width = frame_image.shape[:2]
+    scale = min(1.0, frame_width / 1920, frame_height / 1080)
+    w, h = round(80 * scale), round(300 * scale)
+    x, y = frame_width - w - round(40 * scale), round(scale)
+    padding = round(7 * scale)
     circle_radius = (w - 2 * padding) // 2
 
     cv2.rectangle(frame_image, (x, y), (x + w, y + h), (0, 0, 0), -1)
@@ -160,14 +163,14 @@ def render_traffic_light(frame: TrackingFrame, frame_image: np.ndarray):
             red_text,
             (x + w // 2, y + h // 4),
             color=green_color,
-            scale=0.6,
+            scale=0.6 * scale,
         )
         center_text(
             frame_image,
             green_text,
             (x + w // 2, y + 3 * h // 4),
             color=red_color,
-            scale=0.6,
+            scale=0.6 * scale,
         )
 
 
