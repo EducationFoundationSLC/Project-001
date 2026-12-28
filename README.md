@@ -29,6 +29,24 @@ To run Project001 on a Windows machine in such a way that it runs as close as po
 
 Doc Note: For prompt examples below, those prefixed with '>' are commands that run with the Windows Command Prompt and those prefixed with '$' are commands that run within the Linux shell.
 
+## Temporary remote sudo for server maintenance
+
+From the repository root in an interactive Bash terminal (such as WSL), run:
+
+```bash
+./remotesudo      # Enable passwordless sudo for pdiemert@project001.ai
+./remotesudo off  # Remove the temporary rule; normal password-protected sudo remains
+```
+
+From Windows Command Prompt in the repository root, use Windows OpenSSH (`ssh.exe`):
+
+```cmd
+remotesudo.bat
+remotesudo.bat off
+```
+
+Enabling uses your existing SSH and sudo access and prompts for your server sudo password if needed. While enabled, anyone who can log in as `pdiemert` can become root without a second password. Turn it off when done; that does not terminate any root shells already started.
+
 ## Prerequisites
 
 * Windows 10 or greater - Make sure all updates are installed (instructions [here](https://support.microsoft.com/en-us/windows/install-windows-updates-3c5ae7fc-9fb6-9af1-1984-b5e0412c556a))
