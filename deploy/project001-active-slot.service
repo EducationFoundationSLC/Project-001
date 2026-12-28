@@ -1,0 +1,10 @@
+[Unit]
+Description=Start the recorded Project 001 app slot
+RequiresMountsFor=/opt/project001/shared
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/project001-start-active-slot
+
+[Install]
+WantedBy=multi-user.target

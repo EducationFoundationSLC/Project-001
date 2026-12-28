@@ -20,6 +20,7 @@ First, run the development server: `npm run dev`
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+Use the traffic light button in the video toolbar to show or hide the traffic light overlay in the upper-right corner of the video.
 
 ## Deploy on Vercel
 

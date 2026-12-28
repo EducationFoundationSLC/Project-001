@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+app_dir=/opt/project001
+exec 9< "$app_dir"
+flock 9
+
+slot="$(cat "$app_dir/shared/active_slot")"
+case "$slot" in
+  build1|build2) ;;
+  *) printf 'Invalid Project 001 active slot: %s\n' "$slot" >&2; exit 1 ;;
+esac
+
+printf 'Starting recorded Project 001 slot: %s\n' "$slot"
+systemctl start "project001-tracking@$slot.service"
+systemctl start "project001-backend@$slot.service" "project001-frontend@$slot.service"
