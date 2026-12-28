@@ -9,6 +9,11 @@ Run `npx auth secret` to generate a secret and replace the value in the .env.loc
 
 Add the CLIENT_ID and CLIENT_SECRET from your OAuth provider to the .env.local file.
 
+For Discord, set `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET` and register
+`https://<site-host>/api/auth/callback/discord` as a redirect URI in the Discord
+Developer Portal. The provider configuration sets the expected issuer to
+`https://discord.com` so Auth.js can validate Discord's authorization response.
+
 ## Getting Started
 
 First, run the development server: `npm run dev`
